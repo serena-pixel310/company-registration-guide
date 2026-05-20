@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>理查商業顧問 · 公司行號設立完全攻略</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;min-height:100vh;overflow-x:hidden}
+
+    /* ══ FIXED ILLUSTRATED SCENE ══ */
+    .scene{position:fixed;inset:0;z-index:0;overflow:hidden}
+
+    /* Sky */
+    .sky{
+      position:absolute;inset:0;
+      background:linear-gradient(to bottom,
+        #5ab8e0 0%,#7dcef5 35%,#b0e4fa 62%,#d8f4ff 72%,
+        rgba(160,230,100,.6) 80%,rgba(80,180,40,.4) 100%);
+    }
+    /* Sun glow top-right */
+    .sky::after{
+      content:'';position:absolute;top:-15%;right:5%;
+      width:55%;height:85%;
+      background:radial-gradient(ellipse at 70% 15%,rgba(255,255,220,.55) 0%,transparent 55%);
+    }
+
+    /* Ground */
+    .gnd{
+      position:absolute;bottom:0;left:0;right:0;height:34%;
+      background:linear-gradient(to bottom,#6fcc3a 0%,#4aaa20 28%,#2f7a10 70%,#1e5508 100%);
+    }
+    .gnd::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:10px;
+      background:#7ae040;box-shadow:0 0 18px rgba(140,255,70,.5);
+    }
+    /* distant hills */
+    .gnd::after{
+      content:'';position:absolute;top:-50px;left:0;right:0;height:60px;
+      background:
+        radial-gradient(ellipse 320px 70px at 18% 100%,rgba(75,175,38,.55) 0%,transparent 70%),
+        radial-gradient(ellipse 420px 90px at 58% 100%,rgba(58,155,28,.5) 0%,transparent 70%),
+        radial-gradient(ellipse 260px 65px at 88% 100%,rgba(68,168,34,.55) 0%,transparent 70%);
+    }
+
+    /* ── Clouds ── */
+    .cloud{position:absolute;animation:cfloat ease-in-out infinite}
+    @keyframes cfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+    .c-puff{position:absolute;background:rgba(255,255,255,.94);border-radius:50%}
+
+    .cl1{top:5%;left:4%;width:210px;height:80px;animation-duration:8s;filter:drop-shadow(0 3px 6px rgba(160,210,240,.35))}
+    .cl1 .c-puff.a{width:150px;height:65px;top:15px;left:30px;border-radius:33px}
+    .cl1 .c-puff.b{width:88px;height:88px;top:-18px;left:52px}
+    .cl1 .c-puff.c{width:68px;height:68px;top:-10px;left:108px}
+    .cl1 .c-puff.d{width:55px;height:55px;top:5px;left:18px}
+
+    .cl2{top:9%;left:32%;width:270px;height:100px;animation-duration:11s;animation-delay:-4s;filter:drop-shadow(0 3px 8px rgba(160,210,240,.3))}
+    .cl2 .c-puff.a{width:200px;height:75px;top:22px;left:35px;border-radius:38px}
+    .cl2 .c-puff.b{width:112px;height:112px;top:-30px;left:65px}
+    .cl2 .c-puff.c{width:82px;height:82px;top:-18px;left:145px}
+    .cl2 .c-puff.d{width:70px;height:70px;top:0;left:22px}
+
+    .cl3{top:3%;right:7%;width:170px;height:68px;animation-duration:9s;animation-delay:-6s;filter:drop-shadow(0 3px 6px rgba(160,210,240,.35))}
+    .cl3 .c-puff.a{width:120px;height:52px;top:14px;left:22px;border-radius:26px}
+    .cl3 .c-puff.b{width:72px;height:72px;top:-18px;left:38px}
+    .cl3 .c-puff.c{width:54px;height:54px;top:-10px;left:88px}
+
+    /* ── Orange Mushroom House (left) ── */
+    .mh{position:absolute;bottom:33%;left:3%}
+    .mh-cap{
+      width:230px;height:140px;position:relative;
+      background:radial-gradient(ellipse at 38% 30%,#ffaa38,#e07010 55%,#a04000);
+      border-radius:56% 56% 34% 34%;
+      box-shadow:inset -22px -12px 32px rgba(80,20,0,.3),inset 18px 10px 28px rgba(255,180,80,.28),0 5px 14px rgba(0,0,0,.22);
+    }
+    /* cap shine */
+    .mh-cap::before{content:'';position:absolute;top:10px;left:14px;right:14px;height:38%;background:radial-gradient(ellipse,rgba(255,205,100,.32),transparent);border-radius:50%}
+    .mh-cap::after{content:'';position:absolute;bottom:-6px;left:0;right:0;height:12px;background:rgba(80,30,0,.18);border-radius:0 0 40% 40%;filter:blur(4px)}
+    /* spots */
+    .sp{position:absolute;background:radial-gradient(ellipse,rgba(255,255,255,.88) 0%,rgba(255,255,255,.45) 60%,transparent 100%);border-radius:50%}
+    .sp1{width:38px;height:30px;top:24px;left:34px}
+    .sp2{width:26px;height:22px;top:20px;right:46px}
+    .sp3{width:22px;height:18px;top:54px;left:62px}
+    .sp4{width:16px;height:14px;top:42px;right:68px}
+    /* body */
+    .mh-body{
+      width:98px;height:108px;margin:-4px auto 0;position:relative;
+      background:linear-gradient(160deg,#f8eeda,#e8d8b8,#c8b080);
+      border-radius:7px 7px 3px 3px;
+      box-shadow:inset -10px 0 16px rgba(0,0,0,.1),inset 6px 0 12px rgba(255,255,255,.28);
+    }
+    /* window */
+    .mh-body::before{
+      content:'';position:absolute;
+      width:30px;height:30px;top:16px;left:50%;transform:translateX(-50%);
+      background:radial-gradient(ellipse,#d4eeff,#8bbce8);
+      border-radius:50%;border:3px solid #8a6030;
+      box-shadow:inset 0 2px 5px rgba(0,0,0,.22),0 0 6px rgba(140,200,255,.4);
+    }
+    /* door */
+    .mh-body::after{
+      content:'';position:absolute;
+      width:34px;height:46px;bottom:0;left:50%;transform:translateX(-50%);
+      background:linear-gradient(to bottom,#9a6820,#6a4010);
+      border-radius:9px 9px 0 0;
+      box-shadow:inset -4px 0 8px rgba(0,0,0,.2);
+    }
+
+    /* ── Small Yellow Mushroom ── */
+    .mh-sm{position:absolute;bottom:32.5%;left:19%}
+    .mh-sm .cap{
+      width:106px;height:68px;position:relative;
+      background:radial-gradient(ellipse at 38% 30%,#ffe050,#e0a010,#a06000);
+      border-radius:52% 52% 34% 34%;
+      box-shadow:inset -12px -6px 18px rgba(80,40,0,.25),0 3px 8px rgba(0,0,0,.18);
+    }
+    .mh-sm .cap::before{content:'';position:absolute;width:20px;height:16px;top:14px;left:22px;background:radial-gradient(ellipse,rgba(255,255,255,.84),transparent);border-radius:50%}
+    .mh-sm .cap::after{content:'';position:absolute;width:14px;height:12px;top:10px;right:24px;background:radial-gradient(ellipse,rgba(255,255,255,.78),transparent);border-radius:50%}
+    .mh-sm .stem{width:44px;height:54px;margin:-3px auto 0;background:linear-gradient(to right,#f5ecd8,#e5d8b8,#d0c090);border-radius:4px 4px 2px 2px}
+
+    /* ── Trees ── */
+    .tree{display:flex;flex-direction:column;align-items:center}
+    .trunk{background:linear-gradient(to right,#6a4018,#9a6a30,#6a4018);border-radius:3px 3px 2px 2px}
+    .foliage{border-radius:50%;position:relative}
+    .foliage::before{content:'';position:absolute;border-radius:50%;background:inherit}
+
+    .trees-r{position:absolute;bottom:34%;right:3%;display:flex;align-items:flex-end;gap:8px}
+    .ta .foliage{width:105px;height:105px;background:radial-gradient(ellipse at 38% 34%,#7ae040,#4aaa20,#287010);margin-bottom:-14px;box-shadow:inset -14px -10px 24px rgba(0,0,0,.2),inset 10px 6px 18px rgba(180,255,80,.18)}
+    .ta .foliage::before{width:82px;height:82px;top:-22px;left:12px;background:radial-gradient(ellipse at 40% 36%,#92e850,#5bbb28)}
+    .ta .trunk{width:22px;height:62px}
+    .tb .foliage{width:84px;height:84px;background:radial-gradient(ellipse at 40% 35%,#80e040,#48a818);margin-bottom:-11px;box-shadow:inset -12px -8px 20px rgba(0,0,0,.18)}
+    .tb .foliage::before{width:66px;height:66px;top:-18px;left:9px;background:radial-gradient(ellipse at 38% 38%,#96eb56,#55bb25)}
+    .tb .trunk{width:18px;height:48px}
+    .tc .foliage{width:66px;height:66px;background:radial-gradient(ellipse at 38% 36%,#78dc38,#44a018);margin-bottom:-9px}
+    .tc .trunk{width:14px;height:36px}
+
+    .trees-l{position:absolute;bottom:35%;left:28%;display:flex;align-items:flex-end;gap:6px}
+    .td .foliage{width:92px;height:92px;background:radial-gradient(ellipse at 40% 33%,#82e442,#4cac22,#2a7210);margin-bottom:-12px;box-shadow:inset -13px -9px 22px rgba(0,0,0,.2)}
+    .td .foliage::before{width:72px;height:72px;top:-20px;left:12px;background:radial-gradient(ellipse at 38% 36%,#94ee54,#58be28)}
+    .td .trunk{width:20px;height:56px}
+    .te .foliage{width:70px;height:70px;background:radial-gradient(ellipse at 40% 34%,#78dc38,#44a018,#287010);margin-bottom:-9px}
+    .te .trunk{width:15px;height:40px}
+
+    /* ── Fence ── */
+    .fence{position:absolute;bottom:33%;left:26%;right:19%;height:42px;display:flex;align-items:flex-end;gap:7px;pointer-events:none}
+    .fp{background:linear-gradient(to bottom,#f0e0a8,#c8a860);border-radius:3px 3px 1px 1px;width:6px;flex-shrink:0}
+    .fp:nth-child(odd){height:40px}
+    .fp:nth-child(even){height:34px}
+    .fence::before{content:'';position:absolute;top:7px;left:0;right:0;height:5px;background:linear-gradient(to bottom,#f0e0a8,#c8a860);border-radius:2px}
+    .fence::after{content:'';position:absolute;top:18px;left:0;right:0;height:4px;background:linear-gradient(to bottom,#e0d098,#b09850);border-radius:2px}
+
+    /* ── Stone path ── */
+    .path{position:absolute;bottom:32.5%;left:38%;display:flex;gap:5px;align-items:center}
+    .st{background:radial-gradient(ellipse,#d4ccaa,#a09870);border-radius:50%;box-shadow:1px 2px 3px rgba(0,0,0,.18)}
+
+    /* ── Ground flowers ── */
+    .flowers{position:absolute;bottom:33.2%;left:0;right:0;height:26px;display:flex;gap:18px;padding:0 35px;pointer-events:none;overflow:hidden}
+    .fl{font-size:17px;flex-shrink:0;animation:fsway 3s ease-in-out infinite}
+    .fl:nth-child(even){animation-delay:-1.5s;font-size:14px}
+    @keyframes fsway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+
+    /* ── Sparkles ── */
+    .spk-wrap{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .spk{position:absolute;opacity:0;animation:spkanim linear infinite}
+    @keyframes spkanim{0%{opacity:0;transform:translateY(-10px) rotate(0)}25%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translateY(22px) rotate(360deg)}}
+
+    /* ══════════════════
+       PAGE CONTENT
+    ══════════════════ */
+    .page{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:34px 16px 120px}
+
+    /* ── Logo hero ── */
+    .hero{text-align:center;padding:26px 0 16px}
+    .logo-pill{
+      display:inline-flex;align-items:center;gap:13px;
+      background:rgba(255,253,240,.92);
+      border:2px solid rgba(180,155,80,.45);
+      border-radius:50px;padding:10px 26px 10px 18px;
+      box-shadow:0 5px 22px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.85);
+      backdrop-filter:blur(5px);
+    }
+    .lp-icon{font-size:34px;animation:leaf 4s ease-in-out infinite;filter:drop-shadow(0 2px 6px rgba(200,80,0,.35))}
+    @keyframes leaf{0%{transform:rotate(-7deg)}50%{transform:translateY(-6px) rotate(7deg)}100%{transform:rotate(-7deg)}}
+    .lp-cn{display:block;font-size:1.28rem;font-weight:900;color:#1a5010;letter-spacing:2px}
+    .lp-en{display:block;font-size:.76rem;font-weight:700;color:#4a7820;letter-spacing:3px}
+    .hero-sub{margin-top:10px;color:#fff;font-size:.9rem;text-shadow:1px 1px 0 rgba(0,0,0,.55),0 0 12px rgba(0,0,0,.3);letter-spacing:1px}
+
+    /* ── Panel ── */
+    .pnl{
+      background:rgba(255,252,238,.93);
+      border:2px solid rgba(180,155,80,.42);
+      border-radius:16px;
+      box-shadow:0 6px 28px rgba(0,0,0,.17),0 2px 8px rgba(0,0,0,.1),inset 0 1px 0 rgba(255,255,255,.88);
+      margin-bottom:22px;overflow:hidden;
+      backdrop-filter:blur(5px);
+    }
+    .ph{background:linear-gradient(to bottom,#58c025,#3a9018,#2e7012);padding:11px 22px;display:flex;align-items:center;gap:10px;border-bottom:2px solid #256010}
+    .ph h2{color:#fff;font-size:.98rem;font-weight:900;letter-spacing:2px;text-shadow:1px 1px 0 rgba(0,0,0,.5)}
+    .phi{font-size:1.3rem}
+    .pb{padding:19px 21px 22px}
+
+    /* ── Decision grid ── */
+    .dg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media(max-width:540px){.dg{grid-template-columns:1fr}}
+    .dc{background:linear-gradient(to bottom,rgba(240,255,228,.96),rgba(218,248,196,.96));border:1.5px solid rgba(100,180,50,.42);border-radius:10px;padding:13px 14px;box-shadow:2px 3px 0 rgba(40,110,15,.22),0 4px 10px rgba(0,0,0,.06);position:relative;overflow:hidden}
+    .dc::before{content:attr(data-bg);position:absolute;right:10px;top:8px;font-size:25px;opacity:.17;pointer-events:none}
+    .dc h3{font-size:.92rem;font-weight:900;color:#1e5c08;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+    .dc p{font-size:.82rem;color:#4a3010;line-height:1.85}
+    .dc p strong{color:#1e5c08}
+
+    /* ── Step cards ── */
+    .sc{background:rgba(255,252,238,.9);border:1.5px solid rgba(180,150,80,.32);border-radius:10px;padding:15px 17px;margin-bottom:12px;box-shadow:2px 3px 0 rgba(140,110,50,.2),0 4px 10px rgba(0,0,0,.05)}
+    .sc:last-child{margin-bottom:0}
+    .sh{display:flex;align-items:flex-start;gap:12px}
+    .bdg{width:48px;height:48px;flex-shrink:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid rgba(0,0,0,.12);box-shadow:2px 3px 0 rgba(0,0,0,.15),inset 0 2px 4px rgba(255,255,255,.28);color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.28)}
+    .bn{font-size:1.2rem;line-height:1;font-weight:900}
+    .bl{font-size:.52rem;letter-spacing:.5px}
+    .bg1{background:linear-gradient(135deg,#ff9f40,#e04808)}
+    .bg2{background:linear-gradient(135deg,#50c8f8,#0280cc)}
+    .bg3{background:linear-gradient(135deg,#a0d868,#3a8a20)}
+    .bg4{background:linear-gradient(135deg,#c890e0,#7020a8)}
+    .bg5{background:linear-gradient(135deg,#ffd740,#e06808)}
+    .si{flex:1}
+    .str{display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+    .stitle{font-size:1rem;font-weight:900;color:#2c1810}
+    .stm{font-size:.69rem;background:#ffd700;color:#3a2000;padding:2px 9px;border-radius:99px;font-weight:700;box-shadow:1px 2px 0 rgba(0,0,0,.17);white-space:nowrap}
+    .sbdy{font-size:.83rem;color:#5a3010;line-height:1.85}
+    .sbdy ul{padding-left:17px;margin:4px 0}
+    .sbdy li{margin-bottom:3px}
+    .sbdy strong{color:#2c1810}
+
+    /* diff box */
+    .dfb{background:linear-gradient(135deg,rgba(255,248,220,.96),rgba(255,236,185,.96));border:1.5px solid rgba(220,160,40,.48);border-left:5px solid #e08000;border-radius:7px;padding:10px 12px;margin-top:9px}
+    .dft{font-weight:900;color:#a04800;margin-bottom:7px;font-size:.81rem;display:flex;align-items:center;gap:5px}
+    .dfr{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+    @media(max-width:480px){.dfr{grid-template-columns:1fr}}
+    .dfc{border-radius:5px;padding:8px 10px;font-size:.78rem;line-height:1.78;color:#2c1810}
+    .dfc.comp{background:rgba(102,51,204,.1);border:1px solid rgba(102,51,204,.3)}
+    .dfc.biz{background:rgba(34,136,51,.1);border:1px solid rgba(34,136,51,.3)}
+    .dlb{font-weight:900;font-size:.67rem;letter-spacing:1px;display:block;margin-bottom:3px}
+    .dlb.lc{color:#6633cc}
+    .dlb.lb{color:#228833}
+
+    /* ── Table ── */
+    .tw{overflow-x:auto}
+    .ctbl{width:100%;border-collapse:collapse;font-size:.82rem}
+    .ctbl th{padding:9px 12px;font-weight:900;font-size:.82rem;text-align:center}
+    .ctbl th:first-child{background:rgba(155,135,88,.65);color:#fff;text-align:left}
+    .ctbl th.tc{background:linear-gradient(to bottom,#9966ee,#6633cc);color:#fff}
+    .ctbl th.tb{background:linear-gradient(to bottom,#44cc55,#228833);color:#fff}
+    .ctbl td{padding:8px 12px;border-bottom:1px solid rgba(180,150,80,.22);color:#5a3010;line-height:1.72}
+    .ctbl td:first-child{font-weight:700;color:#2c1810;background:rgba(200,175,100,.08)}
+    .ctbl td:nth-child(2),.ctbl td:nth-child(3){text-align:center}
+    .ctbl tr:hover td{background:rgba(255,240,155,.35)}
+    .sug{background:rgba(240,255,228,.92);border:1.5px solid rgba(100,180,50,.38);border-radius:8px;padding:13px 16px;margin-top:12px;font-size:.84rem;color:#4a3010;line-height:1.85}
+    .sug strong{color:#1e5c08}
+
+    /* ── CTA ── */
+    .cta{text-align:center}
+    .npc{font-size:48px;display:block;animation:leaf 3s ease-in-out infinite;margin-bottom:8px}
+    .cta h3{font-size:1.03rem;font-weight:900;color:#2c1810;margin-bottom:7px}
+    .cta p{font-size:.83rem;color:#5a3010;line-height:1.8}
+    .cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:15px;text-align:left}
+    @media(max-width:480px){.cgrid{grid-template-columns:1fr}}
+    .ci{background:rgba(240,255,228,.92);border:1.5px solid rgba(100,180,50,.32);border-radius:8px;padding:9px 13px;font-size:.82rem;color:#4a3010;display:flex;align-items:center;gap:8px}
+    .ci .ico{font-size:1.1rem}
+    .ci strong{color:#1e5c08;display:block;font-size:.68rem;margin-bottom:1px}
+    .ctabtn{display:inline-block;margin-top:15px;background:linear-gradient(to bottom,#7ae040,#4aaa18 44%,#2e7010);border:2.5px solid #1e5c08;border-radius:8px;padding:11px 36px;font-family:inherit;font-size:.9rem;font-weight:900;color:#fff;letter-spacing:2px;cursor:pointer;box-shadow:0 5px 0 #1e5c08,0 8px 16px rgba(0,0,0,.2);transition:all .15s;text-shadow:1px 1px 0 rgba(0,0,0,.4)}
+    .ctabtn:hover{background:linear-gradient(to bottom,#8ef050,#5bbb22 44%,#3a8818);transform:translateY(-2px)}
+    .ctabtn:active{transform:translateY(3px);box-shadow:0 2px 0 #1e5c08}
+
+    /* ── reveal ── */
+    .rv{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+    .rv.vis{opacity:1;transform:none}
+
+    @media(max-width:480px){.pb{padding:13px 12px 16px}.sc{padding:12px 11px}.bdg{width:42px;height:42px}.bn{font-size:1.1rem}}
+  </style>
+</head>
+<body>
+
+<!-- ══ SCENE ══ -->
+<div class="scene">
+  <div class="sky"></div>
+
+  <div class="cloud cl1">
+    <div class="c-puff a"></div><div class="c-puff b"></div>
+    <div class="c-puff c"></div><div class="c-puff d"></div>
+  </div>
+  <div class="cloud cl2">
+    <div class="c-puff a"></div><div class="c-puff b"></div>
+    <div class="c-puff c"></div><div class="c-puff d"></div>
+  </div>
+  <div class="cloud cl3">
+    <div class="c-puff a"></div><div class="c-puff b"></div><div class="c-puff c"></div>
+  </div>
+
+  <!-- Orange mushroom house -->
+  <div class="mh">
+    <div class="mh-cap">
+      <div class="sp sp1"></div><div class="sp sp2"></div>
+      <div class="sp sp3"></div><div class="sp sp4"></div>
+    </div>
+    <div class="mh-body"></div>
+  </div>
+
+  <!-- Small yellow mushroom -->
+  <div class="mh-sm"><div class="cap"></div><div class="stem"></div></div>
+
+  <!-- Trees left -->
+  <div class="trees-l">
+    <div class="tree td"><div class="foliage"></div><div class="trunk"></div></div>
+    <div class="tree te"><div class="foliage"></div><div class="trunk"></div></div>
+  </div>
+
+  <!-- Trees right -->
+  <div class="trees-r">
+    <div class="tree tc"><div class="foliage"></div><div class="trunk"></div></div>
+    <div class="tree ta"><div class="foliage"></div><div class="trunk"></div></div>
+    <div class="tree tb"><div class="foliage"></div><div class="trunk"></div></div>
+  </div>
+
+  <div class="fence" id="fence"></div>
+  <div class="path">
+    <div class="st" style="width:46px;height:21px"></div>
+    <div class="st" style="width:34px;height:17px"></div>
+    <div class="st" style="width:42px;height:19px"></div>
+    <div class="st" style="width:30px;height:15px"></div>
+    <div class="st" style="width:44px;height:20px"></div>
+  </div>
+  <div class="flowers" id="flowers"></div>
+  <div class="gnd"></div>
+</div>
+
+<div class="spk-wrap" id="spks"></div>
+
+<!-- ══ PAGE ══ -->
+<div class="page">
+
+  <!-- Logo -->
+  <div class="hero rv">
+    <div class="logo-pill">
+      <span class="lp-icon">🍁</span>
+      <div><span class="lp-cn">理查商業顧問</span><span class="lp-en">Richar RichLife</span></div>
+    </div>
+    <div class="hero-sub">✦ 公司 · 行號 設立完全攻略 ✦</div>
+  </div>
+
+  <!-- 一、核心決策 -->
+  <div class="pnl rv">
+    <div class="ph"><span class="phi">🗺️</span><h2>一、出發前的核心決策</h2></div>
+    <div class="pb">
+      <p style="font-size:.83rem;color:#5a3010;margin-bottom:12px">在開始跑流程前，必須先定案以下四大要素：</p>
+      <div class="dg">
+        <div class="dc" data-bg="🔤">
+          <h3>🔍 名稱預查</h3>
+          <p>事先準備 <strong>3～5 個</strong>公司或行號名稱，以防重複。<br>⚠️ 行號名稱須選定縣市，並以<strong>行、號、工作室</strong>等結尾。</p>
+        </div>
+        <div class="dc" data-bg="📦">
+          <h3>📋 營業項目</h3>
+          <p>確認主要經營業務類別，可參考<strong>經濟部營業項目代碼表</strong>查詢適合的代碼。</p>
+        </div>
+        <div class="dc" data-bg="💵">
+          <h3>💰 資本額</h3>
+          <p><strong>行號：</strong>建議 5～24 萬（25 萬以上需存入出資額）。<br><strong>公司：</strong>無下限（1 元起），建議足夠支付前期開銷；兩者<strong>皆須開戶存入</strong>資本額。</p>
+        </div>
+        <div class="dc" data-bg="🏠">
+          <h3>📍 營業地址</h3>
+          <p>需取得<strong>房屋所有權人同意書</strong>及<strong>最新房屋稅單</strong>。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 二、5 步驟 -->
+  <div class="pnl rv">
+    <div class="ph"><span class="phi">⚔️</span><h2>二、申辦流程 5 大任務步驟</h2></div>
+    <div class="pb">
+
+      <div class="sc rv">
+        <div class="sh">
+          <div class="bdg bg1"><span class="bn">1</span><span class="bl">STEP</span></div>
+          <div class="si">
+            <div class="str"><span class="stitle">名稱及營業項目預查</span><span class="stm">⏱ 1～3 工作天</span></div>
+            <div class="sbdy">
+              <ul>
+                <li><strong>目的：</strong>確認名稱未與他人重複，且營業項目符合規定。</li>
+                <li><strong>結果：</strong>取得「公司名稱預查電子核定書」或「商業名稱預查電子核定書」。</li>
+              </ul>
+              <div class="dfb">
+                <div class="dft">⚠️ 公司 / 行號 差異</div>
+                <div class="dfr">
+                  <div class="dfc comp"><span class="dlb lc">🏰 公司</span>核定書有效期限 <strong>6 個月</strong></div>
+                  <div class="dfc biz"><span class="dlb lb">🏪 行號</span>核定書有效期限 <strong>2 個月</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc rv">
+        <div class="sh">
+          <div class="bdg bg2"><span class="bn">2</span><span class="bl">STEP</span></div>
+          <div class="si">
+            <div class="str"><span class="stitle">至銀行開立「籌備處帳戶」</span><span class="stm">⏱ 1～2 工作天</span></div>
+            <div class="sbdy">
+              <ul>
+                <li><strong>準備資料：</strong>名稱預查核定書、負責人雙證件、印章（負責人小章及籌備處大章）。</li>
+                <li>至選擇的商業銀行開立籌備戶，由股東將資本額依比例<strong>匯入</strong>。</li>
+                <li>資金到位後，向銀行申請<strong>「存款餘額證明書」</strong>。</li>
+              </ul>
+              <div class="dfb">
+                <div class="dft">⚠️ 會計師簽證 · 關鍵差異</div>
+                <div class="dfr">
+                  <div class="dfc comp"><span class="dlb lc">🏰 公司（必須）</span>無論金額大小，皆須送交會計師辦理<strong>「資本額查核簽證報告書」</strong>。</div>
+                  <div class="dfc biz"><span class="dlb lb">🏪 行號（免簽證）</span>資本額 <strong>25 萬元以上</strong>才需簽證；25 萬以下憑存款證明即可。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc rv">
+        <div class="sh">
+          <div class="bdg bg3"><span class="bn">3</span><span class="bl">STEP</span></div>
+          <div class="si">
+            <div class="str"><span class="stitle">主管機關登記審查</span><span class="stm">⏱ 3～5 工作天</span></div>
+            <div class="sbdy">
+              將所有設立文件送交主管機關進行審查。
+              <div class="dfb">
+                <div class="dft">⚠️ 送件機關 · 差異</div>
+                <div class="dfr">
+                  <div class="dfc comp"><span class="dlb lc">🏰 公司</span>送件至<strong>經濟部商業司</strong>或各直轄市政府</div>
+                  <div class="dfc biz"><span class="dlb lb">🏪 行號</span>送件至各<strong>縣市政府商業登記科</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc rv">
+        <div class="sh">
+          <div class="bdg bg4"><span class="bn">4</span><span class="bl">STEP</span></div>
+          <div class="si">
+            <div class="str"><span class="stitle">國稅局稅籍登記與開立發票</span><span class="stm">⏱ 5～7 工作天</span></div>
+            <div class="sbdy">
+              <ul>
+                <li>主管機關核准後，會<strong>副知管轄國稅局</strong>。</li>
+                <li>負責人需<strong>親自前往</strong>國稅局辦理稅籍設立、簽署同意書。</li>
+                <li>完成後取得<strong>統一編號</strong>，即可正式營業。</li>
+              </ul>
+              <div class="dfb">
+                <div class="dft">⚠️ 發票申請 · 差異</div>
+                <div class="dfr">
+                  <div class="dfc comp"><span class="dlb lc">🏰 公司</span>一律使用<strong>統一發票</strong>，繳納 5% 營業稅。</div>
+                  <div class="dfc biz"><span class="dlb lb">🏪 行號</span>月營 <strong>20 萬以下</strong>可申請免用發票（課 1%）；超過則 5%。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc rv">
+        <div class="sh">
+          <div class="bdg bg5"><span class="bn">5</span><span class="bl">STEP</span></div>
+          <div class="si">
+            <div class="str"><span class="stitle">銀行籌備戶轉為正式帳戶</span><span class="stm">⏱ 約 1 工作天</span></div>
+            <div class="sbdy">
+              <ul>
+                <li><strong>目的：</strong>將「籌備處」帳戶變更為正式名稱，資金才能<strong>自由動支</strong>。</li>
+                <li><strong>準備資料：</strong>核准設立公文、登記表、公司正式大章、負責人小章、負責人雙證件。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 三、對照表 -->
+  <div class="pnl rv">
+    <div class="ph"><span class="phi">📊</span><h2>三、公司 vs. 行號 快速對照表</h2></div>
+    <div class="pb">
+      <div class="tw">
+        <table class="ctbl">
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th class="tc">🏰 公司<br><small style="font-weight:400;font-size:.7rem">(有限 / 股份有限)</small></th>
+              <th class="tb">🏪 行號<br><small style="font-weight:400;font-size:.7rem">(獨資 / 合夥)</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>法源依據</td><td>公司法</td><td>商業登記法</td></tr>
+            <tr><td>法人資格</td><td>✅ 具備獨立法人</td><td>❌ 與個人主體綁定</td></tr>
+            <tr><td>債務責任</td><td>有限責任（以出資額為限）</td><td>無限責任（需負連帶清償）</td></tr>
+            <tr><td>名稱保護</td><td>🌐 全國性（全台不能重複）</td><td>📍 地方性（縣市內不能重複）</td></tr>
+            <tr><td>資本額簽證</td><td>⚠️ 無論金額，<strong>皆需</strong>簽證</td><td>✅ 25 萬以上才需要</td></tr>
+            <tr><td>營業稅</td><td>一律 5%，開統一發票</td><td>月營 20 萬以下可課 1%，否則 5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sug">💡 <strong>如何選擇？</strong> 若未來有連鎖擴展、對外招募資金或與大企業合作，建議設立<strong>公司</strong>；若只是地方小型零售、餐飲或工作室且希望簡化帳務，則可考慮<strong>行號</strong>。</div>
+    </div>
+  </div>
+
+  <!-- 聯絡 CTA -->
+  <div class="pnl rv">
+    <div class="ph"><span class="phi">📯</span><h2>聯絡我們 · 專業代辦服務</h2></div>
+    <div class="pb cta">
+      <span class="npc">🧙‍♀️</span>
+      <h3>讓專業嚮導陪你完成每個步驟！</h3>
+      <p>流程繁瑣、文件眾多？交給理查商業顧問，省時省力，一次搞定！</p>
+      <div class="cgrid">
+        <div class="ci"><span class="ico">📞</span><div><strong>電話</strong>(04)2320-2153</div></div>
+        <div class="ci"><span class="ico">📠</span><div><strong>傳真</strong>(04)2320-8813</div></div>
+        <div class="ci"><span class="ico">💬</span><div><strong>LINE</strong>@richar</div></div>
+        <div class="ci"><span class="ico">📱</span><div><strong>WhatsApp</strong>+886 911 369 036</div></div>
+        <div class="ci" style="grid-column:span 2"><span class="ico">📧</span><div><strong>Email</strong>RicharRichLife@gmail.com</div></div>
+        <div class="ci" style="grid-column:span 2"><span class="ico">📍</span><div><strong>地址</strong>408 台中市南屯區大進街490號10F-3</div></div>
+      </div>
+      <button class="ctabtn">✦ 立即免費諮詢 ✦</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  /* fence posts */
+  const fe=document.getElementById('fence');
+  for(let i=0;i<40;i++){const p=document.createElement('div');p.className='fp';fe.appendChild(p);}
+
+  /* flowers */
+  const fl=document.getElementById('flowers');
+  ['🌸','🌼','🌻','🌺','🌸','🌼','🌻','🌸','🌼','🌻','🌺','🌸','🌼','🌻','🌸','🌼'].forEach(f=>{
+    const d=document.createElement('span');d.className='fl';d.textContent=f;fl.appendChild(d);
+  });
+
+  /* scroll reveal */
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});
+  },{threshold:.08});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  /* sparkles */
+  const sc=document.getElementById('spks');
+  const ch=['🌸','✦','✿','🌼','⋆','🌺','🍁'],col=['#ffd700','#ff9eb8','#80e040','#87ceeb','#fff','#ffcc44'];
+  function mk(){
+    const el=document.createElement('div');el.className='spk';
+    el.textContent=ch[Math.random()*ch.length|0];
+    el.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*70}vh;color:${col[Math.random()*col.length|0]};font-size:${11+Math.random()*13}px;animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()*4}s`;
+    sc.appendChild(el);setTimeout(()=>el.remove(),8000);
+  }
+  for(let i=0;i<14;i++)setTimeout(mk,i*280);
+  setInterval(mk,1100);
+</script>
+</body>
+</html>
